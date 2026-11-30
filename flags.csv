@@ -1,0 +1,28 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S01,temp_c,2025-03-08 10:40,2025-03-08 14:00,genuine alpine cold snap,keep,Smooth diurnal cold snap down to -18.0 C (consistent with 2913 m elevation lapse rate); peers also cooled concurrently.
+S01,wind_kmh,2025-03-14 18:00,2025-03-14 21:50,genuine high-wind event,keep,Winds peaked at 60.4 km/h at 2913 m ridge site with smoothly varying direction and concurrent synoptic drop.
+S01,wind_kmh,2025-03-23 17:10,2025-03-24 19:30,genuine high-wind event,keep,Winds peaked at 57.8 km/h at 2913 m ridge site with smoothly varying direction and concurrent synoptic drop.
+S01,temp_c,2025-04-03 05:00,2025-04-03 12:30,genuine alpine cold snap,keep,Smooth diurnal cold snap down to -18.1 C (consistent with 2913 m elevation lapse rate); peers also cooled concurrently.
+S01,temp_c,2025-04-04 12:00,2025-04-04 13:20,genuine alpine cold snap,keep,Smooth diurnal cold snap down to -17.5 C (consistent with 2913 m elevation lapse rate); peers also cooled concurrently.
+S01,temp_c,2025-04-05 11:40,2025-04-06 11:30,genuine alpine cold snap,keep,Smooth diurnal cold snap down to -18.7 C (consistent with 2913 m elevation lapse rate); peers also cooled concurrently.
+S01,wind_kmh,2025-04-09 17:20,2025-04-09 18:30,genuine high-wind event,keep,Winds peaked at 50.9 km/h at 2913 m ridge site with smoothly varying direction and concurrent synoptic drop.
+S02,pressure_hpa,2025-03-21 07:00,2025-04-11 23:50,pressure step offset (+6.33 hPa),correct,Subtract +6.33 hPa step offset (computed from pre/post difference against peer median) after abrupt jump at 2025-03-21 07:00. Corroborated by maintenance log (2025-03-21).
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,isolated temp_c sensor spike,exclude,Abrupt single-step jump to -40.0 vs surrounding median -3.3 while peer stations remained steady.
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,temp_c outside physical range,exclude,"Value 85.0 violates physical bounds [-50, 50] across 1 record(s)."
+S03,wind_kmh,2025-03-17 11:10,2025-03-17 20:30,genuine high-wind event,keep,Winds peaked at 53.9 km/h with smoothly varying direction and concurrent synoptic drop.
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,stuck temp_c flatline,exclude,Value locked at 6.5 for 481 consecutive steps (80.2 h) while peer stations varied normally.
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,isolated temp_c sensor spike,exclude,Abrupt single-step jump to -40.0 vs surrounding median 8.6 while peer stations remained steady.
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,temp_c outside physical range,exclude,"Value 85.0 violates physical bounds [-50, 50] across 1 record(s)."
+S04,pressure_hpa,2025-03-20 15:00,2025-04-11 23:50,pressure step offset (-6.03 hPa),correct,Subtract -6.03 hPa step offset (computed from pre/post difference against peer median) after abrupt jump at 2025-03-20 15:00.
+S04,rain_mm,2025-03-29 03:10,2025-04-02 16:30,clogged rain gauge and dump,exclude,"Recorded 0.0 mm while peers averaged 31.2 mm rain, then dumped 33.4 mm during dry skies at cleanout. Corroborated by maintenance log (2025-04-02)."
+S04,temp_c,2025-04-06 00:00,2025-04-11 23:50,daytime solar warm bias (+3.7 C),exclude,High-sun (GHI>=500) temp residual vs peers shifted from +0.64 C to +3.96 C while nighttime residual held steady (+0.26 to -0.14 C).
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,station coordinates mismatch GPS,keep,"GPS median position (39.7540, -104.8957) is 20.45 km from stations.csv (39.5700, -104.8957) across 1146 fixes. GPS median elevation (1644 m) matches stations.csv (1644 m), suggesting a coordinate error in the NMEA file rather than a mis-installed station. Station.csv coordinates are retained; verify on next site visit."
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,humidity sensor saturated above 100%,exclude,RH reached 105.0% (>100% physical limit) and stayed pegged at 100-105% across 505 records including sunny daytime hours.
+S05,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,pressure step offset (-7.37 hPa),correct,Subtract -7.37 hPa step offset (computed from pre/post difference against peer median) after abrupt jump at 2025-03-21 17:20.
+S06,wind_kmh,2025-03-17 17:10,2025-03-17 17:40,genuine high-wind event,keep,Winds peaked at 53.6 km/h with smoothly varying direction and concurrent synoptic drop.
+S06,pressure_hpa,2025-03-18 22:00,2025-04-11 23:50,pressure step offset (-5.75 hPa),correct,Subtract -5.75 hPa step offset (computed from pre/post difference against peer median) after abrupt jump at 2025-03-18 22:00.
+S06,all,2025-03-24 10:10,2025-04-11 17:50,logger clock shifted (-6h vs UTC),correct,Shift post-reboot logger timestamps from row 3410 onward by +6.0 hours using GPS NMEA UTC offset (+21600 s across 435 fixes). Matches maintenance note on 2025-03-24.
+S07,wind_kmh,2025-03-27 04:50,2025-04-11 23:50,wind scaling shift (0.25x),exclude,Wind speed ratio vs peer median dropped from 0.97 to 0.24 (0.25x) without manufacturer calibration constants for the replacement sensor. Matches maintenance note on 2025-03-26.
+S08,wind_kmh,2025-03-14 20:50,2025-03-14 22:00,genuine high-wind event,keep,Winds peaked at 53.8 km/h with smoothly varying direction and concurrent synoptic drop.
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing data outage,exclude,214 consecutive 10-min intervals missing (35.8 h gap). Matches maintenance note on 2025-03-17.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate timestamp records,correct,Deduplicate 144 identical repeated timestamps and restore chronological order. Matches maintenance note on 2025-04-05.

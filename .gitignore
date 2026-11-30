@@ -1,0 +1,18 @@
+# Do not commit the assignment data pack or PDF
+ridgeline_data_pack (2)/
+ridgeline_data_pack*/
+*.pdf
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# Local editor / OS noise
+*.swp
+.idea/
+.vscode/

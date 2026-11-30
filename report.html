@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ridgeline Weather Network — Health Report</title>
+  <style>
+    @page { size: A4; margin: 14mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.35;
+      color: #1a1a1a;
+      max-width: 190mm;
+      margin: 0 auto;
+      padding: 8mm 4mm;
+    }
+    h1 {
+      font-size: 15pt;
+      margin: 0 0 2mm 0;
+      border-bottom: 2px solid #2c5f2d;
+      padding-bottom: 2mm;
+    }
+    h2 {
+      font-size: 11.5pt;
+      margin: 4.5mm 0 1.5mm 0;
+      color: #2c5f2d;
+    }
+    p { margin: 0 0 2mm 0; }
+    .subtitle { color: #444; font-size: 9.5pt; margin-bottom: 3mm; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin: 1.5mm 0 3mm 0;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 1.6mm 2mm;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef5ee; }
+    .ok { color: #1b6b2a; font-weight: 600; }
+    .warn { color: #9a6700; font-weight: 600; }
+    .bad { color: #a11; font-weight: 600; }
+    .dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .dot.g { background: #2c5f2d; }
+    .dot.a { background: #d4a017; }
+    .dot.r { background: #b33; }
+    ul { margin: 1mm 0 2mm 5mm; padding: 0; }
+    li { margin-bottom: 1mm; }
+    .box {
+      border: 1px solid #2c5f2d;
+      background: #f4faf4;
+      padding: 2.5mm 3mm;
+      margin: 2mm 0 3mm 0;
+    }
+    .box strong { color: #1b4d1c; }
+    .meta { font-size: 8.5pt; color: #666; margin-top: 3mm; }
+    @media print {
+      body { padding: 0; max-width: none; }
+      h2 { break-after: avoid; }
+      table, .box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Ridgeline Weather Network — 6-Week Health Report</h1>
+  <p class="subtitle">Period covered: 1 March – 11 April 2025 · 8 stations · prepared from <code>flags.csv</code></p>
+
+  <h2>1. Network summary</h2>
+  <p>
+    Most stations recorded useful weather for most of the six weeks.
+    A few sensors failed, one rain gauge clogged, one wind sensor was mis-scaled after replacement,
+    and one logger clock drifted by six hours after a battery change.
+    Unusual cold and strong wind at the mountain ridge (S01) look genuine and should be kept.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Station</th>
+        <th>Name</th>
+        <th>Overall</th>
+        <th>What to do</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>S01</td><td>Saddle Ridge Hut</td>
+        <td><span class="dot g"></span><span class="ok">Usable</span></td>
+        <td>Keep cold snaps and high winds; no repair needed from this pack.</td>
+      </tr>
+      <tr>
+        <td>S02</td><td>North Mesa School</td>
+        <td><span class="dot a"></span><span class="warn">Usable after fix</span></td>
+        <td>Correct pressure by −6.33&nbsp;hPa from 21&nbsp;Mar 07:00 onward (board swap, uncalibrated).</td>
+      </tr>
+      <tr>
+        <td>S03</td><td>Valley Library</td>
+        <td><span class="dot a"></span><span class="warn">Mostly usable</span></td>
+        <td>Exclude bad temperature spikes and the 18–21&nbsp;Mar stuck temperature (6.5&nbsp;°C).</td>
+      </tr>
+      <tr>
+        <td>S04</td><td>Foothills Community Garden</td>
+        <td><span class="dot a"></span><span class="warn">Mixed</span></td>
+        <td>Exclude clogged-rain period and post-paint daytime temperature bias; correct pressure step.</td>
+      </tr>
+      <tr>
+        <td>S05</td><td>Eastside Rec Centre</td>
+        <td><span class="dot a"></span><span class="warn">Mostly usable</span></td>
+        <td>Exclude over-100% humidity spell; correct pressure; GPS lat looks copied from S04 — verify later.</td>
+      </tr>
+      <tr>
+        <td>S06</td><td>South Hills Fire Station</td>
+        <td><span class="dot r"></span><span class="bad">Clock broken</span></td>
+        <td><strong>Priority visit.</strong> All channels after 24&nbsp;Mar need +6&nbsp;h timestamp correction until clock is fixed.</td>
+      </tr>
+      <tr>
+        <td>S07</td><td>Riverbend Farm</td>
+        <td><span class="dot a"></span><span class="warn">Wind unusable</span></td>
+        <td>Exclude wind from 27&nbsp;Mar onward (~0.25× scale). Other channels look fine.</td>
+      </tr>
+      <tr>
+        <td>S08</td><td>Plains Grange Hall</td>
+        <td><span class="dot a"></span><span class="warn">Usable after tidy</span></td>
+        <td>Exclude 16–18&nbsp;Mar outage; deduplicate 5&nbsp;Apr repeated day.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Periods to exclude (or correct)</h2>
+  <table>
+    <thead>
+      <tr><th>Station</th><th>Channel</th><th>When (UTC)</th><th>Action</th><th>Plain-language reason</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>S02</td><td>Pressure</td><td>21 Mar 07:00 – 11 Apr</td><td class="warn">Correct</td><td>Sensor board swapped without calibration (+6.33&nbsp;hPa).</td></tr>
+      <tr><td>S03</td><td>Temperature</td><td>5 Mar, 12 Mar, 2 Apr, 8 Apr spikes; 18–21 Mar flat</td><td class="bad">Exclude</td><td>Impossible or stuck readings while neighbours behaved normally.</td></tr>
+      <tr><td>S04</td><td>Rain</td><td>29 Mar – 2 Apr</td><td class="bad">Exclude</td><td>Gauge clogged, then dumped when cleaned.</td></tr>
+      <tr><td>S04</td><td>Temperature</td><td>6–11 Apr daytime</td><td class="bad">Exclude</td><td>White-painted post warmed the daytime air reading.</td></tr>
+      <tr><td>S04 / S05 / S06</td><td>Pressure</td><td>From mid/late Mar</td><td class="warn">Correct</td><td>Abrupt pressure steps vs neighbours; apply measured offsets.</td></tr>
+      <tr><td>S05</td><td>Humidity</td><td>7–11 Mar</td><td class="bad">Exclude</td><td>Humidity above 100% and stuck on sunny days.</td></tr>
+      <tr><td>S06</td><td>All</td><td>24 Mar 10:10 – 11 Apr</td><td class="warn">Correct</td><td>Logger clock 6 hours slow after battery reboot (GPS confirms).</td></tr>
+      <tr><td>S07</td><td>Wind</td><td>27 Mar – 11 Apr</td><td class="bad">Exclude</td><td>Replacement cups read ~¼ of peer wind; no calibration constants.</td></tr>
+      <tr><td>S08</td><td>All</td><td>16–18 Mar gap; 5 Apr duplicates</td><td class="bad">Exclude / Correct</td><td>SIM outage gap; then one day stored twice.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Unusual readings to keep</h2>
+  <p>
+    S01 mountain cold (about −18&nbsp;°C) and ridge winds above 50&nbsp;km/h are kept: they change smoothly,
+    match the high elevation, and nearby stations cooled or saw the same weather pattern.
+    Similar short high-wind spells at S03, S06 and S08 are also kept.
+    S05’s GPS latitude mismatch is kept as a <em>metadata warning</em> (not rewritten) until someone
+    checks the site; GPS height still matches Eastside Rec Centre.
+  </p>
+
+  <div class="box">
+    <strong>Highest-priority maintenance: S06 — South Hills Fire Station</strong>
+    <p style="margin-top:1.5mm;margin-bottom:0;">
+      After the flat battery on 24&nbsp;March, the logger rebooted with the clock six hours behind GPS time.
+      Temperature, rain, sun and every other channel look “wrong” for time of day until timestamps are fixed.
+      This affects the whole station, not one sensor — so it is the one-hour visit for next week.
+    </p>
+  </div>
+
+  <h2>4. Technician visit — first hour at S06</h2>
+  <ul>
+    <li>Confirm GPS has a valid fix and re-enable automatic clock sync to GPS UTC.</li>
+    <li>Set the logger clock to GPS time and watch the next few records land on the correct hour.</li>
+    <li>Check battery voltage and charging (solar / charge circuit) so the clock does not drift again.</li>
+    <li>Note pressure readings: a step offset is already flagged for later office correction.</li>
+    <li>Leave a short note in the maintenance notebook with the exact sync time.</li>
+  </ul>
+  <p>
+    <strong>Why not S07?</strong> Riverbend Farm’s new wind cups under-read, but only wind is bad;
+    temperature, humidity, pressure, rain and sunshine at S07 remain usable. At S06, every channel
+    is time-shifted until the clock is fixed.
+  </p>
+
+  <p class="meta">
+    Source of truth: <code>flags.csv</code> (27 evidence-backed flags) · Checker: <code>python src/data_checker.py "ridgeline_data_pack (2)"</code> ·
+    Do not treat this page as a substitute for on-site judgement.
+  </p>
+</body>
+</html>
